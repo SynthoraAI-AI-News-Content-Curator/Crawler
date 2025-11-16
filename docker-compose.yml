@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  crawler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: synthoraai-crawler
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=${MONGODB_URI}
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}
+      - NEWS_API_KEY=${NEWS_API_KEY}
+      - CRAWL_URLS=${CRAWL_URLS}
+      - CRAWL_MAX_LINKS=${CRAWL_MAX_LINKS}
+      - LOG_LEVEL=info
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - synthoraai-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: MongoDB service (if not using cloud)
+  # mongodb:
+  #   image: mongo:7
+  #   container_name: synthoraai-mongodb
+  #   restart: unless-stopped
+  #   ports:
+  #     - "27017:27017"
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: admin
+  #     MONGO_INITDB_ROOT_PASSWORD: password
+  #   volumes:
+  #     - mongodb_data:/data/db
+  #   networks:
+  #     - synthoraai-network
+
+  # Optional: Redis for caching
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: synthoraai-redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   networks:
+  #     - synthoraai-network
+
+networks:
+  synthoraai-network:
+    driver: bridge
+
+# volumes:
+#   mongodb_data:
+#   redis_data:

@@ -1,0 +1,68 @@
+{
+  "name": "@synthoraai/crawler",
+  "version": "2.0.0",
+  "description": "SynthoraAI - AI-Powered Content Crawler for Government Articles and News",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "crawl": "npx ts-node schedule/fetchAndSummarize.ts",
+    "fetch:past": "npx ts-node scripts/fetchPastArticles.ts",
+    "fetch:latest": "npx ts-node scripts/fetchLatestArticles.ts",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "clean": "rimraf .next node_modules",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "python:crawl": "cd python_crawler && python crawler.py",
+    "python:setup": "cd python_crawler && pip install -r requirements.txt"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "axios": "^1.6.8",
+    "cheerio": "^1.0.0-rc.12",
+    "puppeteer": "^22.6.0",
+    "mongoose": "^8.3.0",
+    "@google/generative-ai": "^0.7.1",
+    "dotenv": "^16.4.5",
+    "winston": "^3.12.0",
+    "p-retry": "^6.2.0",
+    "p-limit": "^5.0.0",
+    "date-fns": "^3.6.0",
+    "zod": "^3.23.0",
+    "ioredis": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.0",
+    "ts-node": "^10.9.2",
+    "@swc/jest": "^0.2.36",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.12",
+    "prettier": "^3.2.5",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "crawler",
+    "web-scraping",
+    "news-aggregation",
+    "ai-summarization",
+    "government-articles",
+    "synthoraai"
+  ],
+  "author": "SynthoraAI Team",
+  "license": "MIT"
+}

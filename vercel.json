@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/scheduled/fetchAndSummarize",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/scheduled/fetchLatest",
+      "schedule": "0 */6 * * *"
+    }
+  ],
+  "env": {
+    "MONGODB_URI": "@mongodb-uri",
+    "GOOGLE_AI_API_KEY": "@google-ai-api-key",
+    "NEWS_API_KEY": "@news-api-key",
+    "CRAWL_URLS": "@crawl-urls"
+  },
+  "functions": {
+    "api/**/*.ts": {
+      "maxDuration": 300
+    }
+  }
+}
